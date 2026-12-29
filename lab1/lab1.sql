@@ -10,7 +10,7 @@ create table student( student_id INT AUTO_INCREMENT, student_name VARCHAR(100) N
 create table course( course_id INT AUTO_INCREMENT , course_name VARCHAR(150) NOT NULL, description TEXT,  max_score DECIMAL(5,2) NOT NULL, PRIMARY KEY
 course_id) );
 
-create table track_course( track_id INT, course_id INT, PRIMARY KEY(course_id,track_id), FOREIGN KEY(track_id) REFERENCES track(track_id) ON DELETE CASCADE ON UPDATE CASCADE, FOREIGN KEY(track_id) REFERENCES course(course_id) ON D
+create table track_course( track_id INT, course_id INT, PRIMARY KEY(course_id,track_id), FOREIGN KEY(track_id) REFERENCES track(track_id) ON DELETE CASCADE ON UPDATE CASCADE, FOREIGN KEY(course_id) REFERENCES course(course_id) ON D
 ELETE CASCADE ON UPDATE CASCADE);
 
 create table student_phone( student_id INT, phone_number CHAR(11), PRIMARY KEY(student_id, phone_number), FOREIGN KEY(student_id) REFERENCES student(student_id) ON DELETE CASCADE ON UPDATE CASCADE);
